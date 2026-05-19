@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukti Shop - Gerbang Pembayaran</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center py-10 px-4">
+
+    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg max-w-md w-full text-center">
+        <h2 class="text-2xl font-bold text-gray-800 mb-1">Selesaikan Pembayaran</h2>
+        <p class="text-sm text-gray-500 mb-6">ID Pesanan: <span id="tampil-id" class="font-mono font-bold text-blue-600">--------</span></p>
+
+        <div class="p-3 bg-gray-50 rounded-lg text-left border border-gray-100 mb-4">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Alamat Pengiriman:</p>
+            <p id="tampil-alamat" class="text-xs text-gray-700 mt-1 font-medium italic leading-relaxed">Sedang memuat alamat...</p>
+        </div>
+
+        <div class="bg-blue-50 p-4 rounded-xl mb-6">
+            <p class="text-xs text-gray-500 uppercase tracking-wider font-semibold">TOTAL TAGIHAN ANDA</p>
+            <p id="tampil-total" class="text-3xl font-extrabold text-blue-700 mt-1">Rp 0</p>
+        </div>
+
+        <div class="mb-6 border-b border-gray-100 pb-6">
+            <div class="flex justify-between items-center mb-3">
+                <p class="text-xs text-gray-400 mt-2 px-4">Scan QRIS menggunakan GoPay, OVO, Dana, LinkAja, ShopeePay, atau Mobile Banking.</p>
+                <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded">Otomatis</span>
+            </div>
+            <div class="border border-gray-200 p-3 rounded-xl inline-block bg-white shadow-sm">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=MuktiShopPayment" alt="QRIS Code" class="w-40 h-40 mx-auto">
+            </div>
+            <p class="text-xs text-gray-400 mt-2 px-4">Scan QRIS menggunakan GoPay, OVO, Dana, LinkAja, ShopeePay, atau Mobile Banking.</p>
+        </div>
+
+        <div class="mb-6 text-left">
+            <p class="text-sm font-bold text-gray-800 mb-3">Metode 2: Transfer Bank (Manual)</p>
+            <div class="space-y-2">
+                <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center text-sm">
+                    <div>
+                        <p class="font-bold text-gray-700">Bank BCA</p>
+                        <p class="font-mono text-gray-500 text-xs mt-0.5">000-2222-111</p>
+                    </div>
+                    <p class="text-xs text-gray-400 text-right">a.n cahyamukti52</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center text-sm">
+                    <div>
+                        <p class="font-bold text-gray-700">Bank Mandiri</p>
+                        <p class="font-mono text-gray-500 text-xs mt-0.5">000-2222-111</p>
+                    </div>
+                    <p class="text-xs text-gray-400 text-right">a.n cahyamukti52</p>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='index.html'" class="w-full bg-slate-800 text-white py-3 rounded-lg font-bold hover:bg-slate-900 transition shadow-md">
+            Saya Sudah Bayar (Kembali ke Toko)
+        </button>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const idPesanan = urlParams.get('id_pesanan');
+        const totalHarga = urlParams.get('total');
+        const alamatPengiriman = urlParams.get('alamat'); // <-- Menangkap data alamat dari URL
+
+        // Render data lemparan dari index.html ke dalam tampilan HTML kasir
+        if (idPesanan) {
+            document.getElementById('tampil-id').innerText = idPesanan;
+        }
+        if (totalHarga) {
+            document.getElementById('tampil-total').innerText = "Rp " + parseInt(totalHarga).toLocaleString('id-ID');
+        }
+
+        // TAMBAHAN LOGIKA: Render teks alamat pengiriman ke dalam tag HTML
+        if (alamatPengiriman) {
+            document.getElementById('tampil-alamat').innerText = decodeURIComponent(alamatPengiriman);
+        } else {
+            document.getElementById('tampil-alamat').innerText = "Alamat tidak dicantumkan.";
+        }
+    </script>
+</body>
+</html>
